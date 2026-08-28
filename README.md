@@ -5,7 +5,7 @@ Bu proje, modern bir e-ticaret platformunun React tabanlı kullanıcı ve yönet
 ## Backend API
 
 Bu istemci, .NET Core mimarisiyle geliştirilmiş olan aşağıdaki backend API projesi ile haberleşir:
-- Backend Deposu: https://github.com/kadir-yilmaz/ECommerce.git
+- Backend Repo: https://github.com/kadir-yilmaz/ECommerce.git
 
 ## Kullanılan Teknolojiler
 

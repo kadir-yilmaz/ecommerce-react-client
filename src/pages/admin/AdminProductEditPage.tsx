@@ -382,16 +382,16 @@ export const AdminProductEditPage: React.FC = () => {
               </p>
             ) : (
               <div className="admin-existing-images-grid">
-                {existingImages.map((img) => (
+                {existingImages.map((img, idx) => (
                   <div
-                    key={img.id}
+                    key={img.id || idx}
                     className={`admin-image-card ${img.showcase ? 'showcase-selected' : ''}`}
                   >
                     {/* Delete Button */}
                     <button
                       type="button"
                       className="admin-image-delete-btn"
-                      onClick={() => handleDeleteExistingImage(img.id)}
+                      onClick={() => img.id && handleDeleteExistingImage(img.id)}
                       title="Görseli Sil"
                     >
                       &times;
@@ -415,7 +415,7 @@ export const AdminProductEditPage: React.FC = () => {
                           type="radio"
                           name="updateShowcase"
                           checked={Boolean(img.showcase)}
-                          onChange={() => handleSetShowcase(img.id)}
+                          onChange={() => img.id && handleSetShowcase(img.id)}
                         />
                         <span>Vitrin Yap</span>
                       </label>

@@ -52,7 +52,7 @@ export const HomeSmartCarousel: React.FC = () => {
 
             if (brandMatch) {
               const brand = decodeURIComponent(brandMatch[1]);
-              const res = await productService.read(0, 3, undefined, brand);
+              const res = await productService.read(0, 3, undefined, undefined, undefined, undefined, brand);
               prods = res.products || [];
             } else if (catMatch) {
               const catId = decodeURIComponent(catMatch[1]);

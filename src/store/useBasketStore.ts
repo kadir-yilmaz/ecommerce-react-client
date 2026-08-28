@@ -1,4 +1,4 @@
-﻿import { create } from 'zustand';
+import { create } from 'zustand';
 import type { ListBasketItem } from '../models/basket';
 import { basketService } from '../services/basketService';
 import { notify } from '../utils/notification';
@@ -37,7 +37,7 @@ export const useBasketStore = create<BasketState>((set, get) => ({
       await get().fetchBasket();
       notify.success('Ürün sepete eklendi.');
     } catch (error: any) {
-      notify.error('Sepete eklenirken hata oluştu', error?.message);
+      notify.error('Sepete eklenirken hata oluştu', error?.response?.data?.message || error?.message);
     } finally {
       set({ isLoading: false });
     }
@@ -48,7 +48,7 @@ export const useBasketStore = create<BasketState>((set, get) => ({
       await basketService.updateQuantity({ basketItemId, quantity });
       await get().fetchBasket();
     } catch (error: any) {
-      notify.error('Miktar güncellenemedi', error?.message);
+      notify.error('Miktar güncellenemedi', error?.response?.data?.message || error?.message);
     }
   },
 
@@ -58,7 +58,7 @@ export const useBasketStore = create<BasketState>((set, get) => ({
       await get().fetchBasket();
       notify.info('Ürün sepetten kaldırıldı.');
     } catch (error: any) {
-      notify.error('Ürün silinemedi', error?.message);
+      notify.error('Ürün silinemedi', error?.response?.data?.message || error?.message);
     }
   },
 

@@ -1,4 +1,4 @@
-﻿import { create } from 'zustand';
+import { create } from 'zustand';
 import type { Category, CategoryTreeNode } from '../models/category';
 import { categoryService } from '../services/categoryService';
 
@@ -27,7 +27,7 @@ interface CategoryState {
   categories: Category[];
   categoryTree: CategoryTreeNode[];
   isLoading: boolean;
-  loadCategories: () => Promise<void>;
+  loadCategories: (force?: boolean) => Promise<void>;
 }
 
 export const useCategoryStore = create<CategoryState>((set, get) => ({
@@ -35,8 +35,8 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
   categoryTree: [],
   isLoading: false,
 
-  loadCategories: async () => {
-    if (get().categories.length > 0) return; // already loaded
+  loadCategories: async (force = false) => {
+    if (!force && get().categories.length > 0) return; // already loaded
     set({ isLoading: true });
     try {
       const res = await categoryService.getAll();

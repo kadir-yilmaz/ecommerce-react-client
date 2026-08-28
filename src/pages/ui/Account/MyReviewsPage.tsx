@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { reviewService } from '../../../services/reviewService';
 import { formatDate } from '../../../utils/formatters';
 import { getProductImageUrl } from '../../../utils/imageUtils';
@@ -61,12 +61,17 @@ export const MyReviewsPage: React.FC = () => {
 
     setIsSubmitting(true);
     try {
-      await reviewService.updateReview(editingReview.id, editRating, editComment);
-      notify.success('Değerlendirme Güncellendi');
+      if (editingReview.id) {
+        await reviewService.updateReview(editingReview.id, editRating, editComment);
+        notify.success('Değerlendirme Güncellendi');
+      } else {
+        await reviewService.createReview(editingReview.productId, editRating, editComment);
+        notify.success('Değerlendirme Eklendi', 'Ürün değerlendirmeniz başarıyla iletildi.');
+      }
       setEditingReview(null);
       await loadData();
     } catch (err: any) {
-      notify.error('Hata', err?.response?.data?.message || 'Güncelleme başarısız.');
+      notify.error('Hata', err?.response?.data?.message || 'İşlem gerçekleştirilemedi.');
     } finally {
       setIsSubmitting(false);
     }

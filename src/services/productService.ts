@@ -90,13 +90,6 @@ export const productService = {
     });
   },
 
-  async readImages(id: string): Promise<ListProductImage[]> {
-    return await httpClient.get<ListProductImage[]>({
-      controller: 'products',
-      action: 'getproductimages'
-    }, id);
-  },
-
   async delete(id: string): Promise<any> {
     return await httpClient.delete({
       controller: 'products'

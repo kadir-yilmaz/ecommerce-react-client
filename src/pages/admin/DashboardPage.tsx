@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { orderService } from '../../services/orderService';
 import { productService } from '../../services/productService';
 import { formatCurrency, formatDate } from '../../utils/formatters';
@@ -13,7 +13,7 @@ export const DashboardPage: React.FC = () => {
 
   useEffect(() => {
     Promise.all([
-      orderService.getOrdersByUser(0, 10).catch(() => ({ totalOrderCount: 0, orders: [] })),
+      orderService.getAllOrders(0, 10).catch(() => ({ totalOrderCount: 0, orders: [] })),
       productService.read(0, 1).catch(() => ({ totalProductCount: 0, products: [] }))
     ])
       .then(([ordersRes, prodRes]) => {

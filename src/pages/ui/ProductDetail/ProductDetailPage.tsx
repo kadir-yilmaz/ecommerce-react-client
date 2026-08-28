@@ -9,7 +9,6 @@ import { useFavoriteStore } from '../../../store/useFavoriteStore';
 import { formatCurrency, formatDate } from '../../../utils/formatters';
 import { getProductImageUrl } from '../../../utils/imageUtils';
 import { notify } from '../../../utils/notification';
-import { ProductShowcase } from '../../../components/shared/ProductShowcase';
 import { parseSlug, base62ToUuid, generateProductUrl } from '../../../utils/slugUtils';
 import type { ListProduct, ListProductImage } from '../../../models/product';
 import type { BaseUrl } from '../../../models/baseUrl';
@@ -45,7 +44,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId:
   const [images, setImages] = useState<ListProductImage[]>([]);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [baseUrl, setBaseUrl] = useState<BaseUrl | null>(null);
-  const [relatedProducts, setRelatedProducts] = useState<ListProduct[]>([]);
   const [activeTab, setActiveTab] = useState<'description' | 'reviews' | 'qa' | 'installments' | 'returns'>('description');
 
   // Lightbox State
@@ -123,26 +121,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId:
           a.showcase === b.showcase ? 0 : a.showcase ? -1 : 1
         );
         setImages(sortedImages);
-
-        // Load related products from same category
-        if (prod?.categoryId) {
-          productService
-            .read(0, 8, prod.categoryId)
-            .then((res) => {
-              if (isMounted) {
-                const filtered = (res.products || [])
-                  .filter((p) => p.id !== id)
-                  .map((p) => ({
-                    ...p,
-                    imagePath: p.productImageFiles?.length
-                      ? p.productImageFiles.find((img) => img.showcase)?.path ?? p.productImageFiles[0].path
-                      : p.imagePath || ''
-                  }));
-                setRelatedProducts(filtered);
-              }
-            })
-            .catch(() => {});
-        }
 
         // Load reviews
         loadReviews(prod.id, 0);
@@ -929,15 +907,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId:
           )}
         </div>
       </div>
-
-      {/* Related Products Showcase */}
-      {relatedProducts.length > 0 && (
-        <ProductShowcase
-          title="Benzer Ürünler"
-          products={relatedProducts}
-          baseUrl={baseUrl?.url}
-        />
-      )}
     </section>
   );
 };

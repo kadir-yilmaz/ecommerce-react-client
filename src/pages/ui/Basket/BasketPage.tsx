@@ -93,8 +93,6 @@ export const BasketPage: React.FC = () => {
   const totalDiscount = discountInfo?.totalDiscount ?? 0;
   const shippingFee = discountInfo ? (discountInfo.isShippingFree ? 0 : discountInfo.shippingFee) : (rawSubtotal >= 500 ? 0 : 50);
   const finalTotal = discountInfo ? discountInfo.finalTotal + shippingFee : rawSubtotal + shippingFee;
-  const shippingThreshold = discountInfo?.shippingThreshold ?? 500;
-  const diffForFreeShipping = Math.max(0, shippingThreshold - (discountInfo?.finalTotal ?? rawSubtotal));
 
   return (
     <div className="basket-page-container">
@@ -116,30 +114,6 @@ export const BasketPage: React.FC = () => {
         <div className="basket-layout-grid">
           {/* Basket Items Column */}
           <div className="basket-items-column">
-            {/* Free Shipping Alert Bar */}
-            <div className="shipping-progress-card">
-              <div className="progress-info">
-                <i className="fa-solid fa-truck-fast" />
-                {diffForFreeShipping > 0 ? (
-                  <span>
-                    Ücretsiz Kargo için sepetinize <strong>{formatCurrency(diffForFreeShipping)}</strong> daha ürün ekleyin!
-                  </span>
-                ) : (
-                  <span className="free-shipping-success">
-                    Tebrikler! Kargo Bedava fırsatından yararlanıyorsunuz.
-                  </span>
-                )}
-              </div>
-              <div className="progress-bar-track">
-                <div
-                  className="progress-bar-fill"
-                  style={{
-                    width: `${Math.min(100, ((shippingThreshold - diffForFreeShipping) / shippingThreshold) * 100)}%`
-                  }}
-                />
-              </div>
-            </div>
-
             {/* Item Rows */}
             <div className="basket-items-list">
               {items.map((item) => (
@@ -162,18 +136,22 @@ export const BasketPage: React.FC = () => {
                     <div className="quantity-counter">
                       <button
                         type="button"
+                        className="qty-btn"
                         disabled={item.quantity <= 1 || isLoading}
                         onClick={() => handleQuantityChange(item.basketItemId, item.quantity - 1)}
+                        title="Adedi Azalt"
                       >
-                        -
+                        <i className="fa-solid fa-minus" />
                       </button>
-                      <span>{item.quantity}</span>
+                      <span className="qty-val">{item.quantity}</span>
                       <button
                         type="button"
+                        className="qty-btn"
                         disabled={isLoading}
                         onClick={() => handleQuantityChange(item.basketItemId, item.quantity + 1)}
+                        title="Adedi Artır"
                       >
-                        +
+                        <i className="fa-solid fa-plus" />
                       </button>
                     </div>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useCategoryStore } from '../../store/useCategoryStore';
 import { categoryService } from '../../services/categoryService';
 import { notify } from '../../utils/notification';
@@ -130,7 +130,7 @@ export const AdminCategoriesPage: React.FC = () => {
         notify.success('Kategori Eklendi', `"${formCategoryName}" başarıyla eklendi.`);
       }
       setIsFormOpen(false);
-      await loadCategories();
+      await loadCategories(true);
     } catch (err: any) {
       notify.error('Hata', err?.response?.data?.message || 'Kategori kaydedilirken bir hata oluştu.');
     } finally {
@@ -148,7 +148,7 @@ export const AdminCategoriesPage: React.FC = () => {
         newStatus ? 'Vitrinde Gösteriliyor' : 'Vitrinden Kaldırıldı',
         newStatus ? 'Kategori ana sayfada sergileniyor.' : 'Kategori ana sayfadan kaldırıldı.'
       );
-      await loadCategories();
+      await loadCategories(true);
     } catch {
       notify.error('Hata', 'Vitrin durumu değiştirilemedi.');
     } finally {
@@ -164,7 +164,7 @@ export const AdminCategoriesPage: React.FC = () => {
       await categoryService.delete(deleteTargetCategory.id);
       notify.success('Kategori Silindi', `"${deleteTargetCategory.name}" başarıyla silindi.`);
       setDeleteTargetCategory(null);
-      await loadCategories();
+      await loadCategories(true);
     } catch (err: any) {
       notify.error('Hata', err?.response?.data?.message || 'Kategori silinemedi.');
     } finally {
@@ -203,7 +203,7 @@ export const AdminCategoriesPage: React.FC = () => {
       await categoryService.updateCategoryOrder(payload);
       notify.success('Sıralama Kaydedildi', 'Kategori gösterim sıralaması başarıyla güncellendi.');
       setIsOrderModalOpen(false);
-      await loadCategories();
+      await loadCategories(true);
     } catch {
       notify.error('Hata', 'Sıralama güncellenemedi.');
     } finally {

@@ -446,7 +446,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ categoryIdFromSlug }
             </div>
           ) : (
             <>
-              <div className="products-grid">
+              <div className="product-grid">
                 {products.map((product) => (
                   <ProductCard
                     key={product.id}

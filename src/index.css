@@ -580,7 +580,7 @@ button {
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -1449,7 +1449,7 @@ button {
 ========================================= */
 @media (max-width: 1200px) {
   .product-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .product-slider .slider-card-wrapper,
   .view-all-slider-card {
@@ -1474,7 +1474,7 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .product-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .product-slider .slider-card-wrapper,
   .view-all-slider-card {
@@ -1484,7 +1484,7 @@ button {
 
 @media (max-width: 680px) {
   .product-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .product-slider .slider-card-wrapper,
   .view-all-slider-card {

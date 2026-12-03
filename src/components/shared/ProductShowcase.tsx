@@ -1,4 +1,4 @@
-﻿import React, { useRef } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { ListProduct } from '../../models/product';
 import { ProductCard } from './ProductCard';
@@ -47,7 +47,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
           <h2>{title}</h2>
         </div>
         <Link to={fullViewAllPath} className="view-all-link">
-          Tüm {title} Ürünlerini Gör
+          Tüm {title} Ürünlerini Gör <i className="fa-solid fa-chevron-right" />
         </Link>
       </div>
 
